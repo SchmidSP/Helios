@@ -7,6 +7,22 @@ and the project follows a date-based versioning scheme (`YEAR.MONTH.PATCH`).
 
 ---
 
+## 2026.9.6-fix.1 (fork SchmidSP/Helios)
+
+### Fixed: the D - D+2 timeline looked empty on the consumption chart (#474)
+
+The consumption chip is the default chart target, and home consumption only exists up to "now", so on the
+D - D+2 window the two future days stayed blank although the solar forecast was loaded. The consumption chart now
+draws the solar forecast as a dashed line on the same watt axis, so the coming days show what the arrays are
+expected to produce.
+
+### Fixed: the default chart target stuck after a period switch
+
+Switching the period persisted the automatically chosen default target (consumption), which came back on reload as
+if the user had picked it and was never re-resolved again. Only a target the user actually picks is stored now.
+
+---
+
 ## 2026.9.6
 
 ### Fixed: a live power counted twice
